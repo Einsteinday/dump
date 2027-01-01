@@ -1,7 +1,7 @@
 # DUMP — Project Brain
 
 ## Overview
-**DUMP** is a personal **"Soul -> Mind -> Body"** app with a loop-closing companion, crafted with a **"Late Night Broadsheet"** editorial aesthetic.
+**DUMP** is a personal **"Soul -> Mind -> Body"** app with a loop-closing companion, crafted as a **Cinematic Digital Sanctuary**—vast, atmospheric, introspective worlds with minimal UI and a single vertical descent (`Home → Soul → Mind → Body`).
 
 ## Platform Strategy
 - **Phase 1 (Now):** Mobile-first Progressive Web App (PWA) designed for calm, offline-capable daily use on phones.

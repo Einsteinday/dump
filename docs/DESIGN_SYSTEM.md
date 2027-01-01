@@ -1,58 +1,47 @@
-# DUMP — Design System ("Late Night Broadsheet")
+# DUMP — Design System ("Cinematic Digital Sanctuary")
 
 ## Spatial & Visual Philosophy
-Translate **Zen architecture** into a **Late Night Broadsheet**:
-- **Space as material:** Generous negative space, quiet proportion, deliberate asymmetry, and clear sightlines.
-- **Light & shadow:** Tonal depth and subtle surface warmth—never harsh pure-black/pure-white glare or glowing gradients.
-- **Craft is the product:** If the atmosphere feels generic, the feature doesn't ship.
+DUMP is **not** a newspaper, magazine, journal, or productivity dashboard. It is a **cinematic digital sanctuary**—opening it should feel like **entering another world**, not opening an app.
+
+- **The world is the experience:** Full-bleed, monumental environments featuring vast scale, colossal architecture, distant horizons, moody natural lighting, and occasional solitary human silhouettes that evoke **curiosity, solitude, wonder, and quiet melancholy**.
+- **Environment first, UI second:** Background imagery is not decorative wallpaper—it establishes the emotional tone. Interface elements are minimal, discreet, and integrated into the shadow and negative space so they coexist with the world rather than covering it.
+- **No decision fatigue in navigation:** On Home (The Overlook), there is no tab bar or menu grid—just the world, instant thought capture, and a single **vertical descent** into the evening sequence (**Home → Soul → Mind → Body**).
+- **Craft borrowed, never copied:** Apple, Things 3, Bear, Opal, Flighty, Arc, Teenage Engineering, Braun, Kinfolk, and Muji inform usability, restraint, and interaction polish—never the overall visual identity.
 
 ---
 
-## Palette (Dual Atmospheric Themes)
+## Palette (Natural Cinematic Restraint)
+Colors complement the atmospheric world rather than competing with it. **Zero purple/blue AI gradients.**
 
-### Late Night Ink (Dark — Default)
 | Token | Hex | Role |
 | :--- | :--- | :--- |
-| `--bg-canvas` | `#10100F` | Deep quiet ink void |
-| `--bg-surface` | `#171614` | Subtle tonal paper lift |
-| `--ink-primary` | `#EAE4D8` | Warm newsprint off-white |
-| `--ink-secondary` | `#918A7E` | Muted stone / metadata |
-| `--rule-hairline` | `#292622` | Crisp `1px` architectural line |
-| `--accent` | `#C46D4E` | Restrained terracotta bookmark accent |
-
-### Warm Paper (Light — Toggle)
-| Token | Hex | Role |
-| :--- | :--- | :--- |
-| `--bg-canvas` | `#F3EEE4` | Warm broadsheet rag stock |
-| `--bg-surface` | `#EAE3D5` | Tonal recess / inset |
-| `--ink-primary` | `#1A1916` | Deep typeset charcoal |
-| `--ink-secondary` | `#666055` | Graphite datelines & captions |
-| `--rule-hairline` | `#D6CDBE` | Crisp `1px` paper rule |
-| `--accent` | `#A2492C` | Deep rust ink accent |
+| `--bg-void` | `#0C0D10` | Deep twilight slate fallback / mist floor |
+| `--surface-glass` | `rgba(18, 19, 23, 0.48)` | Smoked translucent glass for integrated controls |
+| `--border-hairline` | `rgba(234, 229, 220, 0.14)` | Whisper-thin glass/structural edge |
+| `--ink-primary` | `#EAE5DC` | Crisp warm bone-white typography |
+| `--ink-secondary` | `rgba(234, 229, 220, 0.62)` | Muted atmospheric metadata & captions |
+| `--ink-muted` | `rgba(234, 229, 220, 0.36)` | Subtle placeholders & descent cues |
+| `--accent-amber` | `#C88A56` | Muted horizon amber / natural dusk light |
 
 ---
 
 ## Typography
-- **Editorial Serif (Headlines, Drawn Thought, Masthead):** `Newsreader` (or `Instrument Serif`), fallback `Georgia, serif`. Expressive scale and italic nuance for emphasis.
-- **Clean Sans (Body & Quiet UI):** `Inter` (or `Plus Jakarta Sans`), fallback `system-ui, sans-serif`. `15–16px`, `1.6` line-height, max `60ch` measure.
-- **Mono / Small Caps (Datelines, Folio, Loop Index):** `JetBrains Mono` (`11px`, `0.12em` tracking, uppercase) for quiet structural markings.
+- **Primary UI & Expressive Display:** Refined, highly legible sans/serif pairing (`Inter` for crisp UI/wordmark, `Newsreader` or `Cormorant` selectively for introspective prompts and drawn thoughts).
+- **Metadata / Waypoints:** `JetBrains Mono` (`11px`, wide tracking, uppercase) used sparingly for quiet structural cues.
+- **Legibility over imagery:** Place text inside natural foreground shadow/mist zones with subtle atmospheric scrims—never opaque solid boxes.
 
 ---
 
-## Composition & Surface
-- **Hairlines over cards:** Use `1px` rules and generous breathing room (`24px–56px`) rather than boxed rounded cards.
-- **Sharp architectural geometry:** `0px–3px` border radius; avoid bubbly `16px–24px` pill/card clutter.
-- **Subtle paper grain:** Ultra-faint (~2–3%) tactile noise texture so surfaces feel like ink and paper, not flat plastic.
-- **Focal discipline:** On the Room and Drawn Loop views, one primary focal point owns the space at a time.
-
----
-
-## Motion & Mobile Touch
-- **Motion:** Unhurried, architectural settles (`280ms–450ms`, `cubic-bezier(0.22, 1, 0.36, 1)`). Smooth crossfade from Soul Threshold into the Room. Respect `prefers-reduced-motion`.
-- **Mobile ergonomics:** Minimum `44px × 44px` touch targets, natural thumb-zone primary triggers, and full `env(safe-area-inset-*)` support.
+## Composition & Motion
+- **Unobstructed horizon:** On Home, let the monumental environment own the vast majority of the viewport. Only `DUMP` (top-left), the bottom capture bar, and a whisper-quiet descent cue sit on screen.
+- **Fluid, intentional transitions:** Slow, cinematic vertical transitions (`420ms–650ms`, `cubic-bezier(0.22, 1, 0.36, 1)`) as you descend from Home → Soul → Mind → Body. Respect `prefers-reduced-motion`.
+- **Mobile ergonomics:** Minimum `44px × 44px` touch targets, natural thumb-zone capture bar, and full `env(safe-area-inset-*)` support.
 
 ---
 
 ## Hard Don'ts
-- No SaaS dashboards, rounded-card grids, heavy drop shadows, or colorful AI gradients.
-- No streak counters, progress rings, KPI widgets, or endless scroll lists.
+- No SaaS dashboards, card-heavy layouts, or excessive rounded containers.
+- No purple/blue AI-style gradients or glowing sparkle icons.
+- No newspaper/magazine layouts as the primary visual identity.
+- No top-right badge clutter, progress rings, streak counters, or 5-icon toolbars.
+- No random decorative elements disconnected from the environment.

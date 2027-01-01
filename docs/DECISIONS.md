@@ -20,9 +20,9 @@
 - **Decision:** Keep v1 100% local on-device via IndexedDB (no login or backend), supporting locally uploaded `.mp4`/`.webm` clips for the Soul Threshold alongside JSON export/import for thoughts.
 - **Why:** Instagram/TikTok block clean chromeless autoplay embeds in browsers. Local clips in IndexedDB play full-bleed, offline, and without platform UI clutter—preserving the Zen/broadsheet atmosphere.
 
-### DEC-005 — Proposed Stack: React + TypeScript + Vite + Tailwind CSS
+### DEC-005 — Stack: React + TypeScript + Vite + Tailwind CSS
 - **Date:** 2026-12-31
-- **Status:** Proposed *(awaiting user approval before installing packages)*
+- **Status:** Approved
 - **Decision:** Use React + TypeScript + Vite + Tailwind CSS + `vite-plugin-pwa`.
 - **Why:** Smallest clean static-web setup with full typographic and spatial control and direct compatibility with Capacitor.
 
@@ -30,3 +30,9 @@
 - **Date:** 2026-12-31
 - **Decision:** Design mockups and UI primarily for **9:16 mobile screens**; allow **quick dumping anytime during the day** without being blocked by the Soul Threshold; seed v1 Soul videos by pulling clips from the user's `DUMP App/` Drive folder into the app (plus local phone uploads in IndexedDB) rather than building live Google Drive OAuth sync in v1.
 - **Why:** Matches real usage (phone-first, daytime sparks -> evening exploration) while keeping v1 login-free, fast, and offline-capable.
+
+### DEC-007 — Cinematic Digital Sanctuary Identity & Vertical Descent Navigation
+- **Date:** 2027-01-01
+- **Decision:** Pivot visual identity away from literal newspaper/broadsheet or circular dial widgets toward a **cinematic digital sanctuary** (benchmarked on `Ref 1` in Drive: monumental architecture, vast horizons, solitary human figure, moody natural twilight/amber lighting, zero purple AI gradients, zero cards/progress rings/top-right badges). Keep Home ultra-pure (`DUMP` top-left + bottom capture bar) and use a single **vertical descent** gesture (`Home → Soul → Mind → Body`) instead of a direct aspect selector.
+- **Why:** Entering DUMP should feel like stepping into another world, and a single vertical descent eliminates even the choice of picking Soul/Mind/Body directly.
+
