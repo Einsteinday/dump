@@ -1,6 +1,6 @@
 ---
 trigger: glob
-globs: "vite.config.*, next.config.*, capacitor.config.*, package.json, index.html, manifest.json, manifest.webmanifest, **/*manifest*, **/*sw*, **/*service-worker*, **/router/**, **/routes/**, **/storage/**, **/db/**, **/store/**, **/lib/storage*"
+globs: "vite.config.*, next.config.*, capacitor.config.*, package.json, index.html, manifest.json, manifest.webmanifest, **/*manifest*, **/*sw*, **/*service-worker*, **/router/**, **/routes/**, **/data/**, **/storage/**, **/db/**, **/store/**, **/lib/storage*"
 description: "Enforces mobile-first PWA ergonomics, offline-first local storage, and Capacitor Android APK readiness on config, routing, storage, manifest, service worker, and build files."
 ---
 
