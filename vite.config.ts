@@ -10,7 +10,13 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'sanctuary/home.jpg'],
+      includeAssets: [
+        'icon.svg',
+        'sanctuary/home.jpg',
+        'sanctuary/desert-ring.jpg',
+        'sanctuary/observatory.jpg',
+        'sanctuary/monoliths.jpg',
+      ],
       manifest: {
         name: 'DUMP — Soul · Mind · Body',
         short_name: 'DUMP',
