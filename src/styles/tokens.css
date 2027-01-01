@@ -7,11 +7,12 @@
   --surface-glass: rgba(18, 19, 23, 0.48);
   --surface-glass-focus: rgba(24, 26, 32, 0.68);
   --border-hairline: rgba(234, 229, 220, 0.14);
-  --border-hairline-strong: rgba(234, 229, 220, 0.26);
+  --border-hairline-strong: rgba(234, 229, 220, 0.28);
   --ink-primary: #eae5dc;
-  --ink-secondary: rgba(234, 229, 220, 0.62);
+  --ink-secondary: rgba(234, 229, 220, 0.64);
   --ink-muted: rgba(234, 229, 220, 0.36);
   --accent-amber: #c88a56;
+  --accent-amber-light: #dfb892;
   --accent-amber-soft: rgba(200, 138, 86, 0.18);
 
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -116,6 +117,33 @@ body,
   overflow: hidden;
 }
 
+/* Ref 1 luminous vertical light-bar monolith next to DUMP */
+.dump-monolith {
+  position: relative;
+  width: 6px;
+  height: 28px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 246, 238, 0.96) 0%,
+    rgba(234, 229, 220, 0.9) 55%,
+    rgba(200, 138, 86, 0.65) 100%
+  );
+  box-shadow:
+    0 0 14px rgba(234, 229, 220, 0.48),
+    0 0 28px rgba(200, 138, 86, 0.22);
+  transition:
+    transform 420ms var(--ease-calm),
+    box-shadow 420ms var(--ease-calm);
+}
+
+.dump-monolith-btn:active .dump-monolith {
+  transform: scaleY(0.86);
+  box-shadow:
+    0 0 18px rgba(234, 229, 220, 0.68),
+    0 0 34px rgba(200, 138, 86, 0.36);
+}
+
 /* Smoked translucent glass control surface */
 .sanctuary-glass {
   background-color: var(--surface-glass);
@@ -124,7 +152,8 @@ body,
   -webkit-backdrop-filter: blur(14px);
   transition:
     background-color 420ms var(--ease-calm),
-    border-color 420ms var(--ease-calm);
+    border-color 420ms var(--ease-calm),
+    transform 260ms var(--ease-calm);
 }
 
 .sanctuary-glass:focus-within {
@@ -132,10 +161,42 @@ body,
   border-color: var(--border-hairline-strong);
 }
 
+/* Slow, meditative ambient Ken Burns drift on Sanctuary worlds */
+@keyframes sanctuaryDrift {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(0, -1.5%, 0);
+  }
+}
+
+.sanctuary-drift {
+  animation: sanctuaryDrift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Gentle breathing motion for the DESCEND chevron */
+@keyframes descendBreathe {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 0.92;
+  }
+}
+
+.descend-breathe {
+  animation: descendBreathe 3.2s ease-in-out infinite;
+}
+
 @keyframes settleIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -144,12 +205,33 @@ body,
 }
 
 .animate-settle {
-  animation: settleIn 520ms var(--ease-calm) both;
+  animation: settleIn 620ms var(--ease-calm) both;
+}
+
+.settle-1 {
+  animation: settleIn 640ms var(--ease-calm) 60ms both;
+}
+
+.settle-2 {
+  animation: settleIn 680ms var(--ease-calm) 160ms both;
+}
+
+.settle-3 {
+  animation: settleIn 720ms var(--ease-calm) 260ms both;
+}
+
+.settle-4 {
+  animation: settleIn 760ms var(--ease-calm) 360ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .descent-shaft {
     scroll-behavior: auto;
+  }
+
+  .sanctuary-drift,
+  .descend-breathe {
+    animation: none !important;
   }
 
   *,

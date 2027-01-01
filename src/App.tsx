@@ -29,8 +29,12 @@ export function App() {
   const [loops, setLoops] = useState<ThoughtLoop[]>([])
   const [mediaList, setMediaList] = useState<ThresholdMedia[]>([])
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null)
+  const [scrollProgress, setScrollProgress] = useState(0)
+  const [activeChamber, setActiveChamber] = useState<ChamberId>('home')
+
   const shaftRef = useRef<HTMLDivElement | null>(null)
   const activeChamberRef = useRef<ChamberId>('home')
+  const scrollRafRef = useRef<number | null>(null)
   const feedbackTimer = useRef<number | null>(null)
 
   const openCount = loops.filter((loop) => loop.status === 'open').length
@@ -52,6 +56,9 @@ export function App() {
       if (feedbackTimer.current !== null) {
         window.clearTimeout(feedbackTimer.current)
       }
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current)
+      }
     }
   }, [])
 
@@ -68,15 +75,24 @@ export function App() {
   }, [])
 
   const handleScroll = useCallback(() => {
-    const shaft = shaftRef.current
-    if (!shaft || shaft.clientHeight === 0) return
-    const index = Math.round(shaft.scrollTop / shaft.clientHeight)
-    const nextChamber =
-      CHAMBER_ORDER[Math.min(Math.max(index, 0), CHAMBER_ORDER.length - 1)]
-    if (nextChamber !== activeChamberRef.current) {
-      activeChamberRef.current = nextChamber
-      triggerDetentTick()
-    }
+    if (scrollRafRef.current !== null) return
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = null
+      const shaft = shaftRef.current
+      if (!shaft || shaft.clientHeight === 0) return
+
+      const progress = shaft.scrollTop / shaft.clientHeight
+      setScrollProgress(progress)
+
+      const index = Math.round(progress)
+      const nextChamber =
+        CHAMBER_ORDER[Math.min(Math.max(index, 0), CHAMBER_ORDER.length - 1)]
+      if (nextChamber !== activeChamberRef.current) {
+        activeChamberRef.current = nextChamber
+        setActiveChamber(nextChamber)
+        triggerDetentTick()
+      }
+    })
   }, [])
 
   const handleCapture = useCallback((text: string) => {
@@ -158,6 +174,40 @@ export function App() {
 
   return (
     <div className="sanctuary-grain app-shell">
+      {/* Whisper-quiet right-edge depth ticks (Home -> Soul -> Mind -> Body) */}
+      <nav
+        aria-label="Vertical depth"
+        className="pointer-events-none absolute right-2.5 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-2.5"
+      >
+        {CHAMBER_ORDER.map((chamber) => {
+          const isActive = chamber === activeChamber
+          return (
+            <button
+              key={chamber}
+              type="button"
+              onClick={() => scrollToChamber(chamber)}
+              aria-label={`Go to ${chamber}`}
+              className="pointer-events-auto flex h-[22px] w-[18px] items-center justify-center cursor-pointer focus:outline-none"
+            >
+              <span
+                className="block rounded-full transition-all duration-500"
+                style={{
+                  width: '2px',
+                  height: isActive ? '18px' : '7px',
+                  backgroundColor: isActive
+                    ? 'var(--accent-amber-light)'
+                    : 'rgba(234, 229, 220, 0.24)',
+                  boxShadow: isActive
+                    ? '0 0 8px rgba(223, 184, 146, 0.45)'
+                    : 'none',
+                  transitionTimingFunction: 'var(--ease-calm)',
+                }}
+              />
+            </button>
+          )
+        })}
+      </nav>
+
       <div
         ref={shaftRef}
         onScroll={handleScroll}
@@ -165,6 +215,7 @@ export function App() {
       >
         <HomeView
           feedbackMessage={feedbackMessage}
+          scrollProgress={scrollProgress}
           onCapture={handleCapture}
           onDescend={() => scrollToChamber('soul')}
         />
