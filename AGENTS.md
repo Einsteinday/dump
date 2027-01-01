@@ -13,7 +13,7 @@
 3. **Strict v1 scope:** Never design or build features outside `docs/FEATURES.md` v1.
 4. **Log major choices:** Record significant technical, architectural, or product decisions in `docs/DECISIONS.md`.
 5. **Keep the roadmap current:** Update `docs/ROADMAP.md` whenever a task is completed.
-6. **End-of-chat handoff (`"Wrap up"`):** Because chats do not share memory, follow `.agent/workflows/wrap-up.md` whenever the user says `"Wrap up"`—log decisions, update docs, save approved mockups to `docs/mockups/` (or Drive), and commit & push to GitHub.
+6. **End-of-chat handoff (`"Wrap up"`):** Because chats do not share memory, follow `.agent/workflows/wrap-up.md` whenever the user says `"Wrap up"`—log decisions, update docs, upload generated mockups/videos to `DUMP App/` on Drive under revision folders (plus lightweight approved mockups in `docs/mockups/`), and commit & push to GitHub.
 
 ## Documentation File Map
 Load files **on demand**—do not read all of `docs/` unless the task genuinely requires them.

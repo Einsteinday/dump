@@ -17,9 +17,9 @@ Run this workflow whenever the user says **"Wrap up"** (or asks to sync/handoff 
    - Check off (`- [x]`) any completed tasks in `docs/ROADMAP.md`.
    - Update `docs/DESIGN_SYSTEM.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, or `docs/PHILOSOPHY.md` if any spec changed during the chat.
 
-4. **Persist approved mockups and assets**
-   - Save any approved mockup images generated or shared in this chat into `docs/mockups/` in the repo (using clear lowercase names, e.g., `soul-threshold-v1.png`, `room-dark-v1.png`).
-   - For large video/media files (like Soul Threshold clips), save them in the connected `DUMP App/` Google Drive folder rather than bloating git.
+4. **Persist generated mockups and video files**
+   - Upload any generated or approved **mockup images** and **video files** from this chat to the connected **`DUMP App/`** Google Drive folder under clean revision folders (e.g., `DUMP App/Mockups/rev-01/`, `DUMP App/Videos/rev-01/`). Always check existing folders in `DUMP App/` first and create the next sequential revision folder (`rev-02`, `rev-03`, etc.) rather than overwriting older revisions.
+   - For lightweight **approved** mockup images that future coding chats need to reference quickly, also save a copy in `docs/mockups/` in the repo (never commit large video files to git).
 
 5. **Commit and push to GitHub**
    - Check `git status` and review changes to make sure no temporary files or secrets are included.
