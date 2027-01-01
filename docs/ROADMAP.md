@@ -5,8 +5,8 @@ Ship one small, testable step at a time. Prove the **atmosphere** and the **Capt
 ---
 
 ## v1 — Prove the Room & the Loop
-- [ ] **1. Scaffold Lean PWA:** Initialize React + TypeScript + Vite + Tailwind CSS with `viewport-fit=cover`, safe-area CSS, and base PWA manifest.
-- [ ] **2. Establish Late Night Broadsheet Foundations:** Set up Dark (*Late Night Ink*) & Light (*Warm Paper*) themes, serif/sans/mono fonts, hairline utilities, subtle grain, and calm transitions.
+- [x] **1. Scaffold Lean PWA:** Initialize React + TypeScript + Vite + Tailwind CSS with `viewport-fit=cover`, safe-area CSS, and base PWA manifest.
+- [ ] **2. Define Aspect Layouts & Sanctuary Foundations:** Finalize what lives inside each vertical-descent screen (`Home → Soul → Mind → Body`) under the *Cinematic Digital Sanctuary* visual direction (`Ref 1` benchmark, `DEC-007`), then rebuild the Home screen and base tokens to match.
 - [ ] **3. Build Local IndexedDB Store:** Persist `ThoughtLoop` items and `ThresholdMedia` clips offline on-device, plus lightweight seed state for first launch.
 - [ ] **4. Build Soul Threshold (Entry Screen):** Full-bleed atmospheric entry playing a random saved video clip (with graceful typographic fallback), quiet "Enter" transition into the Room, and minimal clip uploader/manager.
 - [ ] **5. Build The Room + Capture + Randomizer:** The core *Late Night Broadsheet* space—fast **Dump** capture, **Draw One** randomizer spotlight, **Close Loop** (with optional closing note), **Draw Another**, and a quiet archive drawer.
