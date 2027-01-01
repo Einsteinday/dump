@@ -10,7 +10,12 @@ Ship one small, testable step at a time. Prove the **atmosphere** and the **Capt
 - [x] **3. Build Local IndexedDB Store:** Persist `ThoughtLoop` items and `ThresholdMedia` clips offline on-device, plus lightweight seed state for first launch.
 - [x] **4. Build Soul Threshold (Entry Screen):** Full-bleed atmospheric entry playing a random saved video clip (with graceful typographic fallback), quiet "Enter" transition into the Room, and minimal clip uploader/manager.
 - [x] **5. Build The Room + Capture + Randomizer:** The core *Late Night Broadsheet* space—fast **Dump** capture, **Draw One** randomizer spotlight, **Close Loop** (with optional closing note), **Draw Another**, and a quiet archive drawer.
-- [ ] **6. Backup, Offline Check & UI Audit:** Add JSON backup export/import, verify offline PWA behavior on mobile dimensions, and run `.agent/workflows/ui-review.md` to refine space, typography, and motion.
+- [ ] **6. UI/UX Polish, Screen Population & Audit:**
+  - Make Home background truly full-bleed edge-to-edge (no heavy bottom scrim cutoffs) and test a more vibrant lighting pass of the original Overlook artwork.
+  - Upgrade `Drop a thought...` capture bar to a glossy translucent surface matching `Ref 1`.
+  - Populate Home, Soul, Mind, and Body so none of the chambers feel sparse/empty, and refine scroll/transition motion.
+  - Resolve open design question: daily continuity/rhythm progress bar on Home vs. strict zero-streak principle (`PHILOSOPHY.md`).
+  - Run `.agent/workflows/ui-review.md` on mobile dimensions (`https://einsteinday.github.io/dump/`).
 
 ---
 
