@@ -41,4 +41,10 @@
 - **Decision:** Reserve clean architectural slots in the `Home → Soul → Mind → Body` blueprint for upcoming v1.1 layers—`Read` (*Tonight's 3*) and `Threads` (calm ongoing craft/exam prep, zero overdue guilt) inside Mind, plus **Daily Anchors** (2–4 simple daily physical habits, no streaks) and **Nightly Reflection** (*"What stayed with you tonight?"*) inside Body—while building and shipping the lean v1 app first (`DEC-002`) with zero extra npm dependencies.
 - **Why:** Prevents v1.1 features from feeling bolted on later while protecting the Sanctuary vibe and proving the core Capture + Randomizer loop first.
 
+### DEC-009 — GitHub Pages Mobile PWA Hosting, Ref 1 Home Greeting, & Rotating Sanctuary Worlds
+- **Date:** 2027-01-01
+- **Decision:** Make `Einsteinday/dump` public and auto-deploy the PWA to GitHub Pages (`https://einsteinday.github.io/dump/`) on merges to `main`; keep Dark Sanctuary (`#0C0D10`) as the primary palette; bring Ref 1's luminous top-left vertical monolith + `DUMP` and time-aware greeting (`"Good evening, Robin"` + `"What's on your mind tonight?"`) onto Home; and rotate across 4 curated offline-cached Sanctuary worlds on each app open.
+- **Why:** Enables instant HTTPS mobile PWA installation and real evening testing on phone while delivering the *"same mind, different universe"* arrival feeling.
+
+
 
