@@ -9,9 +9,9 @@ Run this workflow whenever the user says **"Wrap up"** (or asks to sync/handoff 
 1. **Review the session**
    - Identify every decision made, task completed, doc/design adjustment agreed upon, and any mockup or visual asset approved during this chat.
 
-2. **Log decisions in `docs/DECISIONS.md`**
-   - Append any new product, design, or technical choice using the next sequential `DEC-XXX` number (`Date`, `Decision`, `Why`).
-   - Skip if no new decisions were made.
+2. **Log decisions & lessons**
+   - Append any new product, design, or technical choice to `docs/DECISIONS.md` using the next sequential `DEC-XXX` number (`Date`, `Decision`, `Why`).
+   - If a non-obvious gotcha, mistake, or reusable lesson came up, add a 1–2 line bullet to `docs/LESSONS.md` (skip if routine).
 
 3. **Update `docs/ROADMAP.md` and affected docs**
    - Check off (`- [x]`) any completed tasks in `docs/ROADMAP.md`.

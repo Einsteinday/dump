@@ -14,6 +14,7 @@
 4. **Log major choices:** Record significant technical, architectural, or product decisions in `docs/DECISIONS.md`.
 5. **Keep the roadmap current:** Update `docs/ROADMAP.md` whenever a task is completed.
 6. **End-of-chat handoff (`"Wrap up"`):** Because chats do not share memory, follow `.agent/workflows/wrap-up.md` whenever the user says `"Wrap up"`—log decisions, update docs, upload generated mockups/videos to `DUMP App/` on Drive under revision folders (plus lightweight approved mockups in `docs/mockups/`), and commit & push to GitHub.
+7. **Concise communication:** Keep replies short, informative, and direct. Explain in detail only when needed (unfamiliar coding concepts, important tradeoffs, or when you think something is wrong).
 
 ## Documentation File Map
 Load files **on demand**—do not read all of `docs/` unless the task genuinely requires them.
@@ -25,3 +26,4 @@ Load files **on demand**—do not read all of `docs/` unless the task genuinely 
 - `docs/FEATURES.md` — Read to verify v1 feature scope, acceptance criteria, and out-of-scope boundaries.
 - `docs/ROADMAP.md` — Read to pick the next unchecked task and check items off upon completion.
 - `docs/DECISIONS.md` — Read before revisiting past tradeoffs and append to whenever a major technical or product decision is made.
+- `docs/LESSONS.md` — Read when troubleshooting or wrapping up; append 1–2 line gotchas only when something non-obvious is learned.
