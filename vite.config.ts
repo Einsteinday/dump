@@ -10,13 +10,13 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'portal/mind.jpg', 'portal/soul.jpg', 'portal/body.jpg'],
+      includeAssets: ['icon.svg', 'sanctuary/home.jpg'],
       manifest: {
         name: 'DUMP — Soul · Mind · Body',
         short_name: 'DUMP',
-        description: 'A quiet late-night broadsheet for capturing sparks and closing loops.',
-        theme_color: '#F4F0E8',
-        background_color: '#F4F0E8',
+        description: 'A cinematic digital sanctuary for capturing sparks and closing loops.',
+        theme_color: '#0C0D10',
+        background_color: '#0C0D10',
         display: 'standalone',
         orientation: 'portrait',
         start_url: './',
