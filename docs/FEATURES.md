@@ -28,9 +28,9 @@ Build strictly inside **v1 (Start Here)** first. Do not layer in v1.1 or v2 unti
 ---
 
 ## v1.1 — Next Layers (Only After v1 Feels Right)
-- **Body (Exit Check-in):** Lightweight physical/movement continuity note before closing for the night (no streaks).
+- **Body (Exit Check-in & Nightly Reflection):** Lightweight daily physical anchors (e.g., walk, push-ups—quiet daily reset, no streaks) plus an end-of-evening reflection journal (*"What stayed with you tonight?"*) before closing the room.
 - **Discover ("Tonight's 3"):** Finite 3-item reading edition from your curiosity queue—zero infinite scroll.
-- **Recurring / Learning:** Optional ongoing threads (AI/software learning, exam prep, personal projects).
+- **Recurring / Learning:** Optional ongoing threads (AI/software learning, exam prep, personal projects)—calm focus list with no due dates or overdue guilt.
 - **Soul Shelf / Reflections:** Expand saved inspirations with journal notes and quotes.
 
 ---

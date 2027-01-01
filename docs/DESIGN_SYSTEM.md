@@ -39,6 +39,18 @@ Colors complement the atmospheric world rather than competing with it. **Zero pu
 
 ---
 
+## Vertical Descent Layout Blueprint (`Home → Soul → Mind → Body`)
+One continuous `100dvh` vertical shaft navigated by slow vertical swipe/scroll or tapping the quiet bottom cue—no tab bars, no decision fatigue.
+
+| Chamber | Atmospheric Role | v1 Contents | Reserved v1.1 Slots |
+| :--- | :--- | :--- | :--- |
+| **0 · Home (The Overlook)** | Vast twilight horizon, open sky, arrival | `D U M P` top-left, smoked-glass `Drop a thought...` capture bar in lower mist, `DESCEND ⌄` cue | — |
+| **1 · Soul (The Threshold)** | Kinetic stillness, state-shift out of work mode | Full-bleed 9:16 ambient video (zero player chrome) + typographic fallback, discreet `Clips` sheet, `MIND ⌄` bypass | Soul Shelf / reflections |
+| **2 · Mind (The Room)** | Quiet obsidian interior, maximum typographic clarity | Single-thought **Draw** randomizer spotlight (`Close loop` + optional 1-line note, `Draw another`), quiet **Shelf** archive drawer | Whisper mode switch inside Mind: `Draw` · `Read` (*Tonight's 3*) · `Threads` (ongoing craft/exam prep, zero overdue guilt) |
+| **3 · Body (The Exit)** | Dim warm horizon floor, grounding & closure | Quiet closing vista (*"Step away from the screen."*) + `RETURN ↑` cue | **Daily Anchors** (2–4 simple daily physical habits, no streaks) + **Nightly Reflection** (*"What stayed with you tonight?"*) |
+
+---
+
 ## Hard Don'ts
 - No SaaS dashboards, card-heavy layouts, or excessive rounded containers.
 - No purple/blue AI-style gradients or glowing sparkle icons.

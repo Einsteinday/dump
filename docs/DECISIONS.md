@@ -36,3 +36,9 @@
 - **Decision:** Pivot visual identity away from literal newspaper/broadsheet or circular dial widgets toward a **cinematic digital sanctuary** (benchmarked on `Ref 1` in Drive: monumental architecture, vast horizons, solitary human figure, moody natural twilight/amber lighting, zero purple AI gradients, zero cards/progress rings/top-right badges). Keep Home ultra-pure (`DUMP` top-left + bottom capture bar) and use a single **vertical descent** gesture (`Home → Soul → Mind → Body`) instead of a direct aspect selector.
 - **Why:** Entering DUMP should feel like stepping into another world, and a single vertical descent eliminates even the choice of picking Soul/Mind/Body directly.
 
+### DEC-008 — Reserve v1.1 Slots in Vertical-Descent Blueprint While Shipping Pure v1 First
+- **Date:** 2027-01-01
+- **Decision:** Reserve clean architectural slots in the `Home → Soul → Mind → Body` blueprint for upcoming v1.1 layers—`Read` (*Tonight's 3*) and `Threads` (calm ongoing craft/exam prep, zero overdue guilt) inside Mind, plus **Daily Anchors** (2–4 simple daily physical habits, no streaks) and **Nightly Reflection** (*"What stayed with you tonight?"*) inside Body—while building and shipping the lean v1 app first (`DEC-002`) with zero extra npm dependencies.
+- **Why:** Prevents v1.1 features from feeling bolted on later while protecting the Sanctuary vibe and proving the core Capture + Randomizer loop first.
+
+

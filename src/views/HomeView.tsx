@@ -1,91 +1,89 @@
-import { ArcSelector } from '../components/ArcSelector'
 import { DumpBar } from '../components/DumpBar'
-import { PortalAperture } from '../components/PortalAperture'
-import type { AspectId } from '../data/types'
 
 interface HomeViewProps {
-  activeAspect: AspectId
-  rotationStep: number
-  openCount: number
-  counterBumpKey: number
   feedbackMessage: string | null
-  onSelectAspect: (id: AspectId) => void
-  onStepAspect: (delta: -1 | 1) => void
-  onEnterAspect: (id: AspectId) => void
   onCapture: (text: string) => void
+  onDescend: () => void
 }
 
 export function HomeView({
-  activeAspect,
-  rotationStep,
-  openCount,
-  counterBumpKey,
   feedbackMessage,
-  onSelectAspect,
-  onStepAspect,
-  onEnterAspect,
   onCapture,
+  onDescend,
 }: HomeViewProps) {
   return (
-    <div className="animate-settle flex h-full w-full flex-col justify-between">
-      {/* Top Masthead Bar */}
-      <header className="flex items-center justify-between px-6 pt-2">
-        <div className="flex items-start select-none">
-          <span className="text-[19px] font-semibold tracking-[0.14em] text-[var(--ink-primary)]">
-            DUMP
-          </span>
-          <span
-            aria-hidden="true"
-            className="ml-0.5 mt-[2px] h-[6px] w-[6px] rounded-full"
-            style={{ backgroundColor: 'var(--accent)' }}
-          />
-        </div>
+    <section
+      aria-label="Home — The Overlook"
+      className="descent-chamber flex flex-col justify-between"
+    >
+      {/* Full-bleed Sanctuary Overlook vista */}
+      <img
+        src="./sanctuary/home.jpg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center select-none"
+      />
+
+      {/* Subtle atmospheric scrims only where top wordmark and lower mist live */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(12, 13, 16, 0.36) 0%, rgba(12, 13, 16, 0) 24%, rgba(12, 13, 16, 0) 56%, rgba(12, 13, 16, 0.72) 84%, rgba(12, 13, 16, 0.96) 100%)',
+        }}
+      />
+
+      {/* Top-left wordmark — pure and unobstructed */}
+      <header
+        className="relative z-10 flex items-center justify-start px-7"
+        style={{
+          paddingTop: 'max(28px, calc(env(safe-area-inset-top) + 16px))',
+        }}
+      >
+        <span className="select-none text-[16px] font-normal tracking-[0.42em] text-[var(--ink-primary)]">
+          DUMP
+        </span>
+      </header>
+
+      {/* Bottom mist zone: instant capture + single vertical descent cue */}
+      <footer
+        className="relative z-10 flex flex-col items-center gap-4"
+        style={{
+          paddingBottom: 'max(22px, calc(env(safe-area-inset-bottom) + 12px))',
+        }}
+      >
+        <DumpBar onCapture={onCapture} feedbackMessage={feedbackMessage} />
 
         <button
           type="button"
-          onClick={() => onEnterAspect('mind')}
-          aria-label={`${openCount} open loops in Mind`}
-          className="flex min-h-[44px] items-center justify-end cursor-pointer focus:outline-none"
+          onClick={onDescend}
+          aria-label="Descend into Soul"
+          className="flex min-h-[44px] min-w-[120px] flex-col items-center justify-center gap-1.5 cursor-pointer text-[var(--ink-muted)] transition-colors duration-300 hover:text-[var(--ink-secondary)] focus:outline-none"
         >
           <span
-            key={counterBumpKey}
-            className={`counter-pill inline-flex h-[32px] min-w-[58px] items-center justify-center gap-2 rounded-full px-3.5 ${
-              counterBumpKey > 0 ? 'animate-counter-bump' : ''
-            }`}
+            className="text-[10px] tracking-[0.26em] uppercase"
+            style={{ fontFamily: 'var(--font-mono)' }}
           >
-            <span
-              aria-hidden="true"
-              className="h-[7px] w-[7px] rounded-full"
-              style={{ backgroundColor: 'var(--accent)' }}
-            />
-            <span className="text-[14px] font-medium tabular-nums text-[var(--ink-primary)]">
-              {openCount}
-            </span>
+            DESCEND
           </span>
+          <svg
+            width="14"
+            height="8"
+            viewBox="0 0 14 8"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M1.5 1.5L7 6.5L12.5 1.5"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </button>
-      </header>
-
-      {/* Center Sculptural Portal + Curved Arc Dial */}
-      <main className="flex flex-1 flex-col items-center justify-center gap-5 py-2">
-        <PortalAperture
-          activeAspect={activeAspect}
-          rotationStep={rotationStep}
-          onStep={onStepAspect}
-          onEnter={() => onEnterAspect(activeAspect)}
-        />
-
-        <ArcSelector
-          activeAspect={activeAspect}
-          openCount={openCount}
-          onSelect={onSelectAspect}
-          onStep={onStepAspect}
-        />
-      </main>
-
-      {/* Bottom Capture Bar */}
-      <footer className="pb-1">
-        <DumpBar onCapture={onCapture} feedbackMessage={feedbackMessage} />
       </footer>
-    </div>
+    </section>
   )
 }

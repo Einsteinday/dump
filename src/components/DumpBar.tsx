@@ -18,74 +18,74 @@ export function DumpBar({ onCapture, feedbackMessage }: DumpBarProps) {
   }
 
   return (
-    <div className="w-full px-5">
-      {/* Quiet transient confirmation whisper above the bar */}
-      <div className="mb-2 h-[18px] flex items-center justify-center">
+    <div className="w-full px-6">
+      {/* Quiet transient confirmation whisper in the lower mist */}
+      <div className="mb-2.5 flex h-[18px] items-center justify-center">
         <span
           role="status"
           aria-live="polite"
-          className="text-[11px] tracking-[0.12em] uppercase transition-all duration-300"
+          className="text-[10px] tracking-[0.18em] uppercase transition-all duration-500"
           style={{
             fontFamily: 'var(--font-mono)',
             color: 'var(--ink-secondary)',
             opacity: feedbackMessage ? 1 : 0,
             transform: feedbackMessage ? 'translateY(0)' : 'translateY(4px)',
+            transitionTimingFunction: 'var(--ease-calm)',
           }}
         >
           {feedbackMessage ?? ''}
         </span>
       </div>
 
-      {/* Bottom dark-ink capture bar matching the tactile charcoal pill in the mockup */}
+      {/* Smoked translucent glass capture pill matching Rev 4 Sanctuary Home */}
       <form
         onSubmit={handleSubmit}
-        className="dump-bar mx-auto flex h-[54px] w-full max-w-[348px] items-center rounded-full pl-5 pr-1.5 transition-all duration-300 focus-within:ring-2 focus-within:ring-[var(--accent)]/40"
+        className="sanctuary-glass mx-auto flex h-[54px] w-full max-w-[348px] items-center rounded-full pl-5 pr-1.5"
       >
         <input
           type="text"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Capture a spark…"
-          aria-label="Capture a spark"
+          placeholder="Drop a thought..."
+          aria-label="Drop a thought"
           enterKeyHint="send"
-          className="h-full flex-1 bg-transparent text-[15px] font-normal tracking-[0.01em] text-[var(--bar-ink)] placeholder:text-[var(--bar-placeholder)] focus:outline-none"
+          className="h-full flex-1 bg-transparent text-[15px] font-light tracking-[0.01em] text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)] focus:outline-none"
         />
 
         <button
           type="submit"
-          aria-label="Dump idea"
+          aria-label="Dump thought"
           disabled={!hasText}
-          className="relative flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full cursor-pointer disabled:cursor-default focus:outline-none"
+          className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full cursor-pointer disabled:cursor-default focus:outline-none"
         >
           <span
-            className="flex items-center justify-center rounded-full transition-all duration-300"
+            className="flex h-[36px] w-[36px] items-center justify-center rounded-full border transition-all duration-300"
             style={{
-              width: hasText ? '32px' : '11px',
-              height: hasText ? '32px' : '11px',
-              backgroundColor: 'var(--accent)',
-              boxShadow: hasText
-                ? '0 0 0 4px rgba(209, 87, 36, 0.24)'
-                : '0 0 0 0px rgba(209, 87, 36, 0)',
+              borderColor: hasText
+                ? 'var(--border-hairline-strong)'
+                : 'var(--border-hairline)',
+              backgroundColor: hasText
+                ? 'rgba(234, 229, 220, 0.12)'
+                : 'rgba(234, 229, 220, 0.03)',
+              color: hasText ? 'var(--ink-primary)' : 'var(--ink-secondary)',
               transitionTimingFunction: 'var(--ease-calm)',
             }}
           >
-            {hasText && (
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 14 14"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M7 11V3M7 3L3.5 6.5M7 3L10.5 6.5"
-                  stroke="#FAF7F2"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            )}
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 11.2V2.8M7 2.8L3.4 6.4M7 2.8L10.6 6.4"
+                stroke="currentColor"
+                strokeWidth="1.35"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </span>
         </button>
       </form>
